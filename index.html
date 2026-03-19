@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitRepair - Servicios de Reparación</title>
+    <style>
+        /* ===== ESTILOS GENERALES ===== */
+        /* Elimina márgenes y rellenos por defecto de todos los elementos, y usa box-sizing border-box para incluir padding en el ancho total */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        /* Define la fuente, espaciado de líneas, color de texto y fondo gris claro para toda la página */
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; }
+        
+        /* ===== NAVEGACIÓN SUPERIOR ===== */
+        /* Barra azul fija que se mantiene en la parte superior y tiene prioridad visual (z-index) */
+        .navbar { background: #0066cc; color: white; padding: 1.5rem; position: sticky; top: 0; z-index: 100; }
+        /* Contenedor con ancho máximo centrado que distribuye logo y menú con espacio entre ellos */
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        /* Título del logo con tamaño aumentado */
+        .logo h1 { font-size: 1.8rem; }
+        /* Lista de navegación sin puntos, elementos en fila con espaciado entre ellos */
+        .nav-menu { list-style: none; display: flex; gap: 2rem; }
+        /* Enlaces sin subrayado a menos que el usuario pase del ratón sobre ellos */
+        .nav-link { color: white; text-decoration: none; }
+        /* Al pasar el ratón, el enlace se subraya para indicar interactividad */
+        .nav-link:hover { text-decoration: underline; }
+        
+        /* ===== SECCIÓN HERO (ENCABEZADO PRINCIPAL) ===== */
+        /* Sección de bienvenida grande y llamativa: fondo azul, altura mínima de 500px, contenido centrado */
+        .hero { background: #0066cc; color: white; padding: 100px 20px; text-align: center; min-height: 500px; display: flex; align-items: center; justify-content: center; }
+        /* Contenedor del contenido hero con ancho máximo para mantenerlo legible */
+        .hero-content { max-width: 600px; }
+        /* Título principal grande (2.5 veces mayor que el tamaño base) */
+        .hero-content h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        /* Párrafo descriptivo con espaciado considerable debajo */
+        .hero-content p { font-size: 1.1rem; margin-bottom: 2rem; }
+        /* Botón llamada a acción blanco con texto azul, con bordes redondeados y efecto de cursor puntero */
+        .cta-button { background: white; color: #0066cc; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        
+        /* ===== SECCIÓN SERVICIOS ===== */
+        /* Contenedor principal con ancho máximo y margen vertical espaciado */
+        .services { max-width: 1200px; margin: 60px auto; padding: 0 20px; }
+        /* Encabezado de servicios - centrado y con tamaño grande */
+        .services h2 { text-align: center; font-size: 2rem; margin-bottom: 2rem; }
+        /* Contenedor del contenido de servicios - más estrecho que la sección para mejor legibilidad */
+        .services-content { max-width: 800px; margin: 0 auto; text-align: center; }
+        /* Descripción del servicio con espaciado de línea ampliado para mejor lectura */
+        .services-description { font-size: 1rem; margin-bottom: 2rem; line-height: 1.8; }
+        /* Grid de características en 2 columnas (se convierte a 1 en móvil), con separación entre elementos */
+        .services-features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        /* Cada característica: fondo blanco, relleno, esquinas redondeadas, y sombra sutil */
+        .feature { background: white; padding: 1.5rem; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        /* Icono de característica - tamaño grande para destacar */
+        .feature-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+        /* Botón para iniciar el cuestionario - azul con texto blanco */
+        .services-button { background: #0066cc; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 1rem; }
+        
+        /* ===== SECCIÓN CONTACTO ===== */
+        /* Formulario de contacto centrado, con fondo blanco, sombra y bordes redondeados */
+        .contact { max-width: 600px; margin: 60px auto; padding: 40px 20px; background: white; border-radius: 5px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        /* Título del formulario de contacto centrado */
+        .contact h2 { text-align: center; margin-bottom: 2rem; }
+        /* Formulario con campos en columna vertical, espaciados uniformemente */
+        .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+        /* Campos de entrada y área de texto: relleno interno, borde gris claro, esquinas redondeadas */
+        .contact-form input, .contact-form textarea { padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
+        /* Botón enviar - azul con texto blanco y efecto de puntero */
+        .submit-btn { background: #0066cc; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        
+        /* ===== MODAL LOGIN ===== */
+        /* Overlay oscuro que cubre toda la pantalla (oculto por defecto con display: none) */
+        .login-section { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        /* Clase para mostrar el modal de login agregando display: flex */
+        .login-section.active { display: flex; }
+        /* Caja de login blanca centrada con espaciado interior y ancho máximo */
+        .login-container { background: white; padding: 2rem; border-radius: 5px; max-width: 400px; width: 90%; }
+        /* Título login con color azul y espaciado inferior */
+        .login-container h2 { text-align: center; margin-bottom: 1.5rem; color: #0066cc; }
+        /* Formulario login: campos en columna vertical con espaciado entre ellos */
+        .login-form { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1rem; }
+        /* Campos de entrada en el formulario login - con relleno, borde gris, esquinas redondeadas */
+        .login-form input { padding: 12px; border: 1px solid #ddd; border-radius: 5px; }
+        /* Botón enviar login - azul con texto blanco */
+        .login-submit-btn { background: #0066cc; color: white; padding: 12px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        /* Botón cerrar modal - gris claro con borde sutil */
+        .close-login { width: 100%; padding: 10px; background: #f0f0f0; border: 1px solid #ddd; border-radius: 5px; cursor: pointer; }
+        
+        /* ===== MODAL CUESTIONARIO ===== */
+        /* Overlay oscuro para el modal del cuestionario que cubre toda la pantalla (oculto por defecto) */
+        .modal-cuestionario { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+        /* Clase para mostrar el modal agregando display: flex */
+        .modal-cuestionario.active { display: flex; }
+        /* Contenedor del cuestionario: fondo blanco, con relleno, esquinas redondeadas, scroll automático si es necesario */
+        .modal-cuestionario-content { background: white; padding: 2rem; border-radius: 5px; max-width: 650px; width: 100%; max-height: 90vh; overflow-y: auto; }
+        /* Título del cuestionario - azul, centrado con espaciado inferior */
+        .modal-cuestionario-content h2 { color: #0066cc; margin-bottom: 1.5rem; text-align: center; }
+        /* Botón cerrar del cuestionario - posicionado en la esquina superior derecha */
+        .close-btn { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 2rem; cursor: pointer; }
+        
+        /* ===== PASOS DEL CUESTIONARIO ===== */
+        /* Todos los pasos ocultos por defecto */
+        .paso-cuestionario { display: none; }
+        /* El paso con clase 'active' se muestra */
+        .paso-cuestionario.active { display: block; }
+        
+        /* ===== GRID DE DISPOSITIVOS ===== */
+        /* Grid de 2 columnas para mostrar opciones de dispositivos (se adapta a móvil) */
+        .dispositivos-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+        /* Caja de dispositivo: fondo claro, borde gris, relleno, esquinas redondeadas, cursor como puntero */
+        .dispositivo-btn { background: #f9f9f9; border: 2px solid #ddd; padding: 1.5rem; border-radius: 5px; cursor: pointer; font-size: 0.95rem; font-weight: bold; text-align: center; }
+        /* Al pasar el ratón sobre un dispositivo, cambia a fondo azul claro con borde azul */
+        .dispositivo-btn:hover { background: #e6f0ff; border-color: #0066cc; }
+        /* Estilo cuando un dispositivo está seleccionado - azul con texto blanco */
+        .dispositivo-btn.seleccionado { background: #0066cc; color: white; border-color: #0066cc; }
+        /* Icono del dispositivo - tamaño grande con espaciado inferior */
+        .dispositivo-btn .icono { font-size: 2.5rem; display: block; margin-bottom: 0.5rem; }
+        
+        /* ===== OPCIONES DE PROBLEMAS ===== */
+        /* Contenedor de problemas: flex vertical, con scroll si hay muchos problemas, altura máxima */
+        #problemas-container { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 1.5rem; max-height: 350px; overflow-y: auto; }
+        /* Opción de problema: fondo claro, borde gris, relleno, border-radius, flex para alineación */
+        .problema-option { background: #f9f9f9; border: 1px solid #ddd; padding: 1rem; border-radius: 5px; cursor: pointer; display: flex; align-items: center; gap: 1rem; }
+        /* Al pasar el ratón sobre un problema, el fondo cambia a azul claro */
+        .problema-option:hover { background: #e6f0ff; }
+        /* El radio button adquiere cursor de puntero para mejor UX */
+        .problema-option input[type="radio"] { cursor: pointer; }
+        
+        /* ===== FORMULARIO DEL CUESTIONARIO ===== */
+        /* Contenedor del formulario con campos en columna vertical */
+        #formularioCuestionario { display: flex; flex-direction: column; gap: 1rem; }
+        /* Campos de entrada y áreas de texto del formulario - relleno, borde, esquinas redondeadas */
+        #formularioCuestionario input, #formularioCuestionario textarea { padding: 12px; border: 1px solid #ddd; border-radius: 5px; font-size: 0.95rem; }
+        
+        /* ===== BOTONES DE NAVEGACIÓN ===== */
+        /* Contenedor de botones: flex horizontal, distribuidos con espacio entre ellos, con wrap en móvil */
+        .botones-paso { display: flex; gap: 1rem; justify-content: space-between; margin-top: 1.5rem; flex-wrap: wrap; }
+        /* Botón atrás - gris claro con borde sutil */
+        .btn-atras { background: #f0f0f0; border: 1px solid #ddd; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        /* Botones enviar y siguiente - azul con texto blanco */
+        .btn-enviar, .btn-siguiente-paso2 { background: #0066cc; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        /* Botón siguiente deshabilitado - muestran con fondo gris y cursor no permitido */
+        .btn-siguiente-paso2:disabled { background: #ccc; cursor: not-allowed; }
+        
+        /* ===== PIE DE PÁGINA ===== */
+        /* Fondo oscuro, texto blanco, centrado con espaciado superior */
+        .footer { background: #333; color: white; text-align: center; padding: 2rem; margin-top: 4rem; }
+        
+        /* ===== ESTILOS RESPONSIVOS (MÓVIL) ===== */
+        /* Adapta los estilos para pantallas pequeñas (768px o menos) */
+        @media (max-width: 768px) {
+            /* Grid de dispositivos pasa a 1 columna en móvil */
+            .dispositivos-grid { grid-template-columns: 1fr; }
+            /* Grid de características también pasa a 1 columna */
+            .services-features { grid-template-columns: 1fr; }
+            /* Menú de navegación se ajusta con wrap */
+            .nav-menu { flex-wrap: wrap; gap: 1rem; }
+            /* Título hero más pequeño para pantallas móviles */
+            .hero-content h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ============================================
+         NAVEGACIÓN SUPERIOR
+         ============================================ -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>BitRepair</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                <li><a href="#reparaciones" class="nav-link">Reparaciones</a></li>
+                <li><a href="#contacto" class="nav-link">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         SECCIÓN PRINCIPAL (HÉROE)
+         ============================================ -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Bienvenido a BitRepair</h2>
+            <p>Soluciones profesionales de reparación para tu negocio</p>
+            <button class="cta-button">Solicitar Servicio</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN DE SERVICIOS
+         ============================================ -->
+    <section id="reparaciones" class="services">
+        <h2>Nuestros Servicios</h2>
+        <div class="services-content">
+            <p class="services-description">
+                En <strong>BitRepair</strong> ofrecemos soluciones integrales de reparación para todos tus dispositivos. 
+                Ya sea que tengas problemas con computadoras, smartphones, tablets o cualquier otro equipo electrónico, 
+                nuestro equipo de técnicos especializados está listo para ayudarte. Realizamos un diagnóstico completo 
+                de tu dispositivo y te proporcionamos las mejores opciones de reparación con la garantía de calidad que mereces.
+            </p>
+            <div class="services-features">
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <span>Diagnóstico rápido y profesional</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <span>Técnicos especializados y certificados</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <span>Garantía en todos nuestros servicios</span>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <span>Precios competitivos y transparentes</span>
+                </div>
+            </div>
+            <button class="services-button" onclick="abrirCuestionario()">Iniciar Cuestionario de Diagnóstico</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         MODAL DEL CUESTIONARIO
+         ============================================ -->
+    <div id="cuestionarioModal" class="modal-cuestionario">
+        <div class="modal-cuestionario-content">
+            <button class="close-btn" onclick="cerrarCuestionario()">×</button>
+            
+            <!-- PASO 1: SELECCIONAR DISPOSITIVO -->
+            <div id="paso1" class="paso-cuestionario active">
+                <h2>Paso 1: Selecciona tu Dispositivo</h2>
+                <div class="dispositivos-grid">
+                    <button class="dispositivo-btn" onclick="seleccionarDispositivo('ordenador')">
+                        <span class="icono">💻</span>
+                        <span>Ordenador</span>
+                    </button>
+                    <button class="dispositivo-btn" onclick="seleccionarDispositivo('smartphone')">
+                        <span class="icono">📱</span>
+                        <span>Movil</span>
+                    </button>
+                    <button class="dispositivo-btn" onclick="seleccionarDispositivo('tablet')">
+                        <span class="icono">📊</span>
+                        <span>Tablet</span>
+                    </button>
+                    <button class="dispositivo-btn" onclick="seleccionarDispositivo('otro')">
+                        <span class="icono">🔧</span>
+                        <span>Otro</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PASO 2: SELECCIONAR PROBLEMA -->
+            <div id="paso2" class="paso-cuestionario">
+                <h2>Paso 2: ¿Cuál es el Problema?</h2>
+                <div id="problemas-container"></div>
+                <div class="botones-paso">
+                    <button type="button" class="btn-atras" onclick="volverPaso(1)">← Atrás</button>
+                    <button type="button" class="btn-siguiente-paso2" onclick="siguientePaso2()" disabled>Siguiente →</button>
+                </div>
+            </div>
+
+            <!-- PASO 3: DATOS DE CONTACTO -->
+            <div id="paso3" class="paso-cuestionario">
+                <h2>Paso 3: Información de Contacto</h2>
+                <form id="formularioCuestionario">
+                    <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+                    <input type="email" name="email" placeholder="Tu correo electrónico" required>
+                    <input type="tel" name="telefono" placeholder="Tu número de teléfono" required>
+                    <textarea name="detalles" placeholder="Describe tu problema con más detalle (opcional)" rows="4"></textarea>
+                    <input type="hidden" id="dispositivoSeleccionado">
+                    <input type="hidden" id="problemaSeleccionado">
+                    <div class="botones-paso">
+                        <button type="button" class="btn-atras" onclick="volverPaso(2)">← Atrás</button>
+                        <button type="submit" class="btn-enviar">Enviar Solicitud</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         SECCIÓN DE CONTACTO
+         ============================================ -->
+    <section id="contacto" class="contact">
+        <h2>Contacta Con Nosotros</h2>
+        <form class="contact-form" id="contactForm">
+            <input type="text" name="nombre" placeholder="Tu nombre" required>
+            <input type="email" name="email" placeholder="Tu correo electrónico" required>
+            <textarea name="mensaje" placeholder="Tu mensaje" rows="5" required></textarea>
+            <button type="submit" class="submit-btn">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <!-- ============================================
+         MODAL DE INICIO DE SESIÓN
+         ============================================ -->
+    <section id="login" class="login-section">
+        <div class="login-container">
+            <h2>Iniciar Sesión</h2>
+            <form class="login-form" id="loginForm">
+                <input type="email" placeholder="Correo electrónico" required>
+                <input type="password" placeholder="Contraseña" required>
+                <button type="submit" class="login-submit-btn">Iniciar Sesión</button>
+            </form>
+            <button class="close-login" onclick="document.getElementById('login').classList.remove('active')">Cerrar</button>
+        </div>
+    </section>
+
+    <!-- ============================================
+         PIE DE PÁGINA
+         ============================================ -->
+    <footer class="footer">
+        <p>&copy; 2026 BitRepair. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- ============================================
+         JAVASCRIPT - FUNCIONALIDAD
+         ============================================ -->
+    <script>
+        // ===== BASE DE DATOS DE PROBLEMAS =====
+        // Objeto que contiene listas de problemas frecuentes para cada tipo de dispositivo
+        // Se usa para mostrar opciones específicas según el dispositivo seleccionado por el usuario
+        const problemas = {
+            ordenador: ['El ordenador va lento', 'No enciende', 'Pantalla rota', 'Virus o malware', 'Problemas de batería', 'Ventiladores o calor', 'Teclado/ratón', 'Otro'],
+            smartphone: ['Pantalla rota', 'Batería rápida', 'Problemas de carga', 'Software/sistema', 'Daños por agua', 'Cámara no funciona', 'No enciende', 'Otro'],
+            tablet: ['Pantalla rota', 'Batería rápida', 'Problemas de carga', 'Software/sistema', 'Daños por agua', 'Cámara no funciona', 'No enciende', 'Otro'],
+            otro: ['Problema hardware', 'Problema software', 'Daño físico', 'Problema conexión', 'Otro']
+        };
+        
+        // Variables globales para almacenar las selecciones del usuario en el cuestionario
+        // Se usan para mantener el estado durante todo el proceso del cuestionario
+        let dispositivo = ''; // Almacena el tipo de dispositivo seleccionado
+        let problema = ''; // Almacena el problema seleccionado por el usuario
+
+        // ===== FUNCIONES DEL CUESTIONARIO =====
+        // Abre el modal del cuestionario agregando la clase 'active' que lo hace visible
+        function abrirCuestionario() {
+            document.getElementById('cuestionarioModal').classList.add('active');
+        }
+
+        // Cierra el modal del cuestionario removiendo la clase 'active'
+        // También reinicia las variables globales (dispositivo y problema) para limpiar los datos
+        function cerrarCuestionario() {
+            document.getElementById('cuestionarioModal').classList.remove('active');
+            dispositivo = problema = ''; // Limpia las selecciones del usuario
+        }
+
+        // Alterna entre los pasos (1, 2, 3) del cuestionario
+        // Remueve la clase 'active' de todos los pasos y la agrega solo al paso especificado
+        function mostrarPaso(paso) {
+            // Obtiene todos los elementos con clase 'paso-cuestionario' e itera sobre ellos
+            document.querySelectorAll('.paso-cuestionario').forEach(el => el.classList.remove('active'));
+            // Agrega la clase 'active' solo al paso actual (paso1, paso2, paso3)
+            document.getElementById(`paso${paso}`).classList.add('active');
+        }
+
+        // Maneja la selección de un tipo de dispositivo
+        // Actualiza la variable global, cambia los estilos, y muestra los problemas correspondientes
+        function seleccionarDispositivo(d) {
+            dispositivo = d; // Almacena el dispositivo seleccionado
+            // Remueve la clase 'seleccionado' de todos los botones de dispositivos
+            document.querySelectorAll('.dispositivo-btn').forEach(btn => btn.classList.remove('seleccionado'));
+            // Agrega la clase 'seleccionado' al botón clickeado
+            event.target.closest('.dispositivo-btn').classList.add('seleccionado');
+            // Espera 300ms para que el usuario vea la transición visual
+            setTimeout(() => {
+                const container = document.getElementById('problemas-container');
+                // Mapea los problemas del dispositivo seleccionado a etiquetas HTML con radio buttons
+                container.innerHTML = problemas[d].map(p => 
+                    // Crea una etiqueta con un radio button y el texto del problema
+                    `<label class="problema-option"><input type="radio" name="problema" value="${p}" onchange="problema='${p}'; document.querySelector('.btn-siguiente-paso2').disabled=false"><span>${p}</span></label>`
+                ).join('');
+                // Muestra el paso 2 (seleccionar problema)
+                mostrarPaso(2);
+            }, 300);
+        }
+
+        // Avanza al paso 3 del cuestionario
+        // Valida que se haya seleccionado un problema antes de continuar
+        function siguientePaso2() {
+            // Si no hay problema seleccionado, muestra un mensaje de alerta
+            if (!problema) return alert('Selecciona un problema');
+            // Carga los valores en los campos ocultos del formulario para enviarlos después
+            document.getElementById('dispositivoSeleccionado').value = dispositivo;
+            document.getElementById('problemaSeleccionado').value = problema;
+            // Muestra el paso 3 (datos de contacto)
+            mostrarPaso(3);
+        }
+
+        // Vuelve a un paso anterior del cuestionario
+        // Si vuelve al paso 1, limpia las selecciones anteriores
+        function volverPaso(paso) {
+            // Si volvemos al paso 1, limpiar todas las selecciones del dispositivo y problema
+            if (paso === 1) dispositivo = problema = '';
+            // Muestra el paso especificado
+            mostrarPaso(paso);
+        }
+
+        // ===== MANEJO DE FORMULARIOS =====
+        // Evento al enviar el formulario del cuestionario
+        // Recolecta los datos y los envía a través de Formspree (servicio de manejo de formularios)
+        document.getElementById('formularioCuestionario').addEventListener('submit', e => {
+            e.preventDefault(); // Previene que la página se recargue al enviar el formulario
+            // Recolecta todos los datos del formulario en un objeto
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData); // Convierte FormData a objeto JSON
+            // Agrega los campos ocultos con el dispositivo y problema seleccionados
+            data.dispositivo = document.getElementById('dispositivoSeleccionado').value;
+            data.problema = document.getElementById('problemaSeleccionado').value;
+            
+            // Envía los datos a través de una solicitud POST a Formspree
+            // Formspree es un servicio que recibe formularios y los envía por email
+            fetch('https://formspree.io/f/mojkdgby', {
+                method: 'POST', // Método POST para enviar datos
+                headers: { 'Content-Type': 'application/json' }, // Especifica que es JSON
+                body: JSON.stringify(data) // Convierte el objeto a string JSON
+            })
+            .then(response => {
+                // Si la respuesta es exitosa (código 200)
+                if (response.ok) {
+                    alert('¡Gracias! Tu solicitud ha sido enviada.');
+                    cerrarCuestionario(); // Cierra el modal
+                    e.target.reset(); // Limpia los campos del formulario
+                } else {
+                    // Si hay error en la respuesta del servidor
+                    alert('Error al enviar. Intenta de nuevo.');
+                }
+            })
+            .catch(() => alert('Error de conexión. Intenta de nuevo.')); // Si falla la conexión
+        });
+
+        // Evento al enviar el formulario de contacto
+        // Similar al anterior pero solo con los campos de contacto
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault(); // Previene la recarga de página
+            // Recolecta los datos del formulario (nombre, email, mensaje)
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData); // Convierte a objeto JSON
+            
+            // Envía los datos al mismo endpoint de Formspree
+            fetch('https://formspree.io/f/mojkdgby', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (response.ok) {
+                    alert('¡Gracias! Tu mensaje ha sido enviado.');
+                    e.target.reset(); // Limpia el formulario de contacto
+                } else {
+                    alert('Error al enviar. Intenta de nuevo.');
+                }
+            })
+            .catch(() => alert('Error de conexión. Intenta de nuevo.'));
+        });
+
+        // ===== FUNCIONES DEL LOGIN =====
+        // Nota: La funcionalidad de login es solo visual, no hay validación de credenciales
+
+        // Cierra el modal del cuestionario al hacer clic fuera de él (en el fondo oscuro)
+        // Este evento listener permite cerrar el modal clickeando en el overlay oscuro
+        document.getElementById('cuestionarioModal').addEventListener('click', e => {
+            // Solo cierra si el clic es directamente en el modal (no en contenido interno)
+            if (e.target.id === 'cuestionarioModal') cerrarCuestionario();
+        });
+    </script>
+</body>
+</html>
